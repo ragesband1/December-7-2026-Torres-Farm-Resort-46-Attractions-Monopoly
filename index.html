@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900 text-slate-100">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torres Farm & Resort 46 Attractions Monopoly</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: '#F59E0B',
+              green: '#10B981',
+              blue: '#3B82F6',
+              dark: '#0F172A',
+              card: '#1E293B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Glow & pulse animations */
+    .glow-gold {
+      box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .dice-shake {
+      animation: shake 0.5s ease-in-out;
+    }
+    @keyframes shake {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-15deg) scale(1.1); }
+      40% { transform: rotate(15deg) scale(1.1); }
+      60% { transform: rotate(-10deg) scale(1.05); }
+      80% { transform: rotate(10deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen font-sans bg-slate-950 text-slate-100 overflow-x-hidden selection:bg-amber-500 selection:text-slate-900">
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-800 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Logo & Title -->
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-emerald-500 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg">
+            TF
+          </div>
+          <div>
+            <h1 class="font-heading font-black text-lg sm:text-xl tracking-tight bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+              TORRES FARM MONOPOLY
+            </h1>
+            <p class="text-xs text-slate-400 flex items-center space-x-1">
+              <i class="fa-solid me-1 fa-location-dot text-amber-400"></i> Naic, Cavite Edition (46 Attractions)
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls & Realtime Stamp -->
+        <div class="flex items-center space-x-4">
+          <!-- Realtime Timestamp -->
+          <div class="hidden md:flex flex-col items-end border-r border-slate-800 pr-4">
+            <span id="clock-time" class="font-mono text-sm font-semibold text-emerald-400">00:00:00 AM</span>
+            <span id="clock-date" class="text-[10px] text-slate-400">MMM DD, YYYY</span>
+          </div>
+
+          <!-- Audio Toggles -->
+          <button id="btn-toggle-audio" onclick="toggleAudio()" class="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center space-x-2 text-xs font-semibold">
+            <i id="audio-icon" class="fa-solid fa-volume-high text-amber-400"></i>
+            <span class="hidden sm:inline">Audio & Voice</span>
+          </button>
+
+          <!-- Reset Game State -->
+          <button onclick="confirmResetGame()" class="p-2.5 rounded-lg bg-red-950/60 hover:bg-red-900/80 text-red-300 border border-red-800/50 transition flex items-center space-x-1.5 text-xs font-semibold">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="hidden sm:inline">Reset Game</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO SECTION & CAROUSEL ================= -->
+  <header class="bg-gradient-to-b from-slate-900 via-slate-900/80 to-slate-950 border-b border-slate-800/80 py-6 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      
+      <!-- Hero Text -->
+      <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-medium">
+          <i class="fa-solid fa-gamepad"></i>
+          <span>Official 46-Attraction Board Simulator</span>
+        </div>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-tight">
+          Explore Naic Cavite & <span class="bg-gradient-to-r from-amber-400 to-emerald-400 bg-clip-text text-transparent">Build Your Empire</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+          Travel around Torres Farm and Resort! Buy world-famous landmarks from the Netherlands Windmill to Brazil's Rio De Janeiro. Collect rent, develop resort properties, bankrupt your opponents, and become the Ultimate Resort Tycoon!
+        </p>
+
+        <!-- Quick Game Stats Bar -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 text-xs">
+          <div class="bg-slate-800/80 border border-slate-700/60 px-3 py-2 rounded-xl flex items-center space-x-2">
+            <i class="fa-solid fa-map-location-dot text-emerald-400 text-lg"></i>
+            <div class="text-left">
+              <div class="font-bold text-white">46 Landmarks</div>
+              <div class="text-slate-400 text-[10px]">Buy & Upgrade</div>
+            </div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700/60 px-3 py-2 rounded-xl flex items-center space-x-2">
+            <i class="fa-solid fa-users text-blue-400 text-lg"></i>
+            <div class="text-left">
+              <div class="font-bold text-white">2 - 4 Players</div>
+              <div class="text-slate-400 text-[10px]">Human & Smart AI</div>
+            </div>
+          </div>
+          <div class="bg-slate-800/80 border border-slate-700/60 px-3 py-2 rounded-xl flex items-center space-x-2">
+            <i class="fa-solid fa-floppy-disk text-amber-400 text-lg"></i>
+            <div class="text-left">
+              <div class="font-bold text-white">Auto Save</div>
+              <div class="text-slate-400 text-[10px]">Offline Persistent</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attraction Carousel Showcase -->
+      <div class="lg:col-span-5">
+        <div class="relative bg-slate-800/90 rounded-2xl p-4 border border-slate-700 shadow-2xl overflow-hidden">
+          <div class="flex items-center justify-between mb-3 border-b border-slate-700/60 pb-2">
+            <span class="text-xs font-semibold text-slate-300 flex items-center">
+              <i class="fa-solid fa-images text-amber-400 me-2"></i> Attraction Showcase
+            </span>
+            <span id="carousel-counter" class="text-[11px] font-mono text-emerald-400 bg-slate-900 px-2 py-0.5 rounded">1 / 46</span>
+          </div>
+
+          <!-- Carousel Body -->
+          <div class="relative h-44 sm:h-48 rounded-xl overflow-hidden bg-slate-900 flex flex-col justify-between p-4 border border-slate-800">
+            <!-- Dynamic Background Accent -->
+            <div id="carousel-bg-gradient" class="absolute inset-0 bg-gradient-to-tr from-amber-600/20 via-slate-900 to-emerald-600/20"></div>
+
+            <div class="relative z-10 flex justify-between items-start">
+              <span id="carousel-num" class="px-2.5 py-1 rounded-md bg-amber-500 text-slate-950 font-black text-xs shadow">
+                #1
+              </span>
+              <span id="carousel-country" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700 text-xs font-semibold">
+                NETHERLANDS
+              </span>
+            </div>
+
+            <div class="relative z-10 space-y-1">
+              <h3 id="carousel-name" class="font-heading font-black text-xl text-white tracking-wide">
+                WINDMILL
+              </h3>
+              <p id="carousel-desc" class="text-xs text-slate-400 line-clamp-2">
+                Landmark property #1 inside Torres Farm and Resort, Naic Cavite.
+              </p>
+              <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-800/80">
+                <span class="text-slate-400">Base Price: <strong id="carousel-price" class="text-emerald-400 font-mono">$1,000</strong></span>
+                <span class="text-slate-400">Base Rent: <strong id="carousel-rent" class="text-amber-400 font-mono">$100</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Navigation -->
+          <div class="flex items-center justify-between mt-3">
+            <button onclick="prevCarousel()" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition text-xs flex items-center space-x-1">
+              <i class="fa-solid fa-chevron-left"></i> <span>Prev</span>
+            </button>
+            <div class="text-[11px] text-slate-400">Auto-cycling every 4s</div>
+            <button onclick="nextCarousel()" class="p-2 rounded-lg bg-slate-700 hover:bg-slate-600 text-white transition text-xs flex items-center space-x-1">
+              <span>Next</span> <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ================= MAIN GAME DASHBOARD ================= -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT COLUMN: BOARD & GAME CONTROLS (8 Cols) -->
+    <section class="lg:col-span-8 flex flex-col space-y-6">
+
+      <!-- ACTION BAR & DICE CONTAINER -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <!-- Turn Status Indicator -->
+        <div class="flex items-center space-x-4 w-full md:w-auto">
+          <div id="active-player-badge" class="w-14 h-14 rounded-2xl bg-amber-500 text-slate-950 flex flex-col items-center justify-center font-black shadow-lg">
+            <span class="text-[10px] uppercase tracking-wider">TURN</span>
+            <span id="turn-player-id" class="text-lg">P1</span>
+          </div>
+          <div>
+            <h4 id="turn-player-name" class="font-heading font-black text-lg text-white">Player 1 Turn</h4>
+            <p id="turn-action-hint" class="text-xs text-amber-400 font-medium">Roll dice to move across Torres Farm!</p>
+          </div>
+        </div>
+
+        <!-- Dice Box -->
+        <div class="flex items-center space-x-3 bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div id="dice-1" class="w-12 h-12 rounded-lg bg-slate-800 border-2 border-amber-500 flex items-center justify-center text-amber-400 text-2xl font-black shadow-inner">
+            <i class="fa-solid fa-dice-one"></i>
+          </div>
+          <div id="dice-2" class="w-12 h-12 rounded-lg bg-slate-800 border-2 border-amber-500 flex items-center justify-center text-amber-400 text-2xl font-black shadow-inner">
+            <i class="fa-solid fa-dice-one"></i>
+          </div>
+          <div class="text-left pl-2 border-l border-slate-800">
+            <div class="text-[10px] text-slate-400 uppercase font-semibold">Total Roll</div>
+            <div id="dice-total" class="font-mono font-black text-xl text-emerald-400">--</div>
+          </div>
+        </div>
+
+        <!-- Main Action Buttons -->
+        <div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+          <button id="btn-roll" onclick="handleRollDice()" class="flex-1 md:flex-initial px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm uppercase tracking-wider shadow-lg transition active:scale-95 flex items-center justify-center space-x-2">
+            <i class="fa-solid fa-dice"></i>
+            <span>Roll Dice</span>
+          </button>
+          
+          <button id="btn-end-turn" onclick="endTurn()" disabled class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm transition flex items-center space-x-2">
+            <span>Pass Turn</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- MONOPOLY BOARD GRID (46 ATTRACTIONS + START/SPECIAL SPOTS) -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
+        <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-800">
+          <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-chess-board text-amber-400"></i>
+            <h3 class="font-heading font-bold text-sm text-white uppercase tracking-wider">Torres Farm Map Board</h3>
+          </div>
+          <span class="text-xs text-slate-400">46 Landmark Properties</span>
+        </div>
+
+        <!-- Scrollable Board Grid Container -->
+        <div class="max-h-[620px] overflow-y-auto pr-1">
+          <div id="board-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: PLAYERS STATUS, LOGS, & PROPERTY DETAILS (4 Cols) -->
+    <section class="lg:col-span-4 flex flex-col space-y-6">
+
+      <!-- PLAYERS OVERVIEW & LEADERBOARD -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <h3 class="font-heading font-bold text-sm text-white uppercase tracking-wider flex items-center space-x-2">
+            <i class="fa-solid fa-users text-emerald-400"></i>
+            <span>Players & Cash</span>
+          </h3>
+          <button onclick="togglePlayerSetupModal()" class="text-[11px] text-amber-400 hover:underline font-semibold">
+            <i class="fa-solid fa-gear me-1"></i>Setup Players
+          </button>
+        </div>
+
+        <!-- Player Cards List -->
+        <div id="players-list" class="space-y-2">
+          <!-- Dynamically generated player rows -->
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENT & PROPERTY SPOTLIGHT CARD -->
+      <div id="property-modal-card" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col justify-between hidden">
+        <div>
+          <div class="flex justify-between items-start mb-2">
+            <span id="spotlight-num" class="text-xs font-black px-2 py-0.5 rounded bg-amber-500 text-slate-950">#1</span>
+            <span id="spotlight-country" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">FRANCE</span>
+          </div>
+          <h4 id="spotlight-title" class="font-heading font-black text-lg text-white">Eiffel Tower</h4>
+          <p id="spotlight-owner" class="text-xs text-slate-400 mt-0.5">Unowned Property</p>
+
+          <div class="grid grid-cols-2 gap-2 my-3 text-xs bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+            <div>
+              <span class="text-slate-500 block text-[10px]">BUY PRICE</span>
+              <strong id="spotlight-price" class="text-emerald-400 font-mono text-sm">$1,500</strong>
+            </div>
+            <div>
+              <span class="text-slate-500 block text-[10px]">CURRENT RENT</span>
+              <strong id="spotlight-rent" class="text-amber-400 font-mono text-sm">$150</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Options -->
+        <div id="spotlight-actions" class="flex gap-2">
+          <button id="btn-buy-property" onclick="buyProperty()" class="flex-1 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-xl text-xs uppercase transition shadow">
+            Buy Property
+          </button>
+          <button id="btn-upgrade-property" onclick="upgradeProperty()" class="flex-1 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-xl text-xs uppercase transition shadow hidden">
+            Upgrade House
+          </button>
+        </div>
+      </div>
+
+      <!-- REALTIME GAME ACTIVITY LOG -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl flex flex-col h-72">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-2">
+          <h3 class="font-heading font-bold text-sm text-white uppercase tracking-wider flex items-center space-x-2">
+            <i class="fa-solid fa-scroll text-blue-400"></i>
+            <span>Activity Log</span>
+          </h3>
+          <button onclick="clearGameLogs()" class="text-[10px] text-slate-500 hover:text-slate-300">Clear</button>
+        </div>
+
+        <div id="game-logs" class="flex-grow overflow-y-auto space-y-1.5 pr-1 font-mono text-xs">
+          <!-- Logs appended via JS -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= PLAYER SETUP MODAL ================= -->
+  <div id="modal-setup" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h3 class="font-heading font-black text-lg text-white">Setup Game Players</h3>
+        <button onclick="togglePlayerSetupModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <p class="text-xs text-slate-300">Configure players and bots before starting or resetting the game.</p>
+
+      <div class="space-y-3 text-xs">
+        <!-- Player 1 -->
+        <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <span class="font-bold text-amber-400">Player 1 (Human)</span>
+          <input type="text" id="setup-p1-name" value="Explorer P1" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-xs w-36">
+        </div>
+        <!-- Player 2 -->
+        <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-emerald-400">Player 2</span>
+            <select id="setup-p2-type" class="bg-slate-900 text-xs border border-slate-700 rounded px-1 py-0.5 text-slate-300">
+              <option value="bot">AI Bot</option>
+              <option value="human">Human</option>
+            </select>
+          </div>
+          <input type="text" id="setup-p2-name" value="Torres Bot 1" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-xs w-36">
+        </div>
+        <!-- Player 3 -->
+        <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-cyan-400">Player 3</span>
+            <select id="setup-p3-type" class="bg-slate-900 text-xs border border-slate-700 rounded px-1 py-0.5 text-slate-300">
+              <option value="bot">AI Bot</option>
+              <option value="human">Human</option>
+              <option value="none">Disabled</option>
+            </select>
+          </div>
+          <input type="text" id="setup-p3-name" value="Torres Bot 2" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-xs w-36">
+        </div>
+        <!-- Player 4 -->
+        <div class="flex items-center justify-between bg-slate-950 p-3 rounded-xl border border-slate-800">
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-purple-400">Player 4</span>
+            <select id="setup-p4-type" class="bg-slate-900 text-xs border border-slate-700 rounded px-1 py-0.5 text-slate-300">
+              <option value="none">Disabled</option>
+              <option value="bot">AI Bot</option>
+              <option value="human">Human</option>
+            </select>
+          </div>
+          <input type="text" id="setup-p4-name" value="Torres Bot 3" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 text-white text-xs w-36">
+        </div>
+      </div>
+
+      <div class="pt-2 flex gap-2">
+        <button onclick="applyPlayerSetup()" class="w-full py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl text-xs uppercase tracking-wider transition">
+          Apply & Restart Game
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-4 text-center text-xs text-slate-500">
+    Torres Farm 46 Attractions Monopoly Simulator &bull; Naic Cavite Edition &bull; LocalStorage Enabled
+  </footer>
+
+  <!-- ================= GAME ENGINE SCRIPT ================= -->
+  <script>
+    /* ================= 46 ATTRACTIONS DATA DIRECTORY ================= */
+    const ATTRACTIONS_DATA = [
+      { id: 1, name: "Windmill", country: "Netherlands", price: 1000, rent: 100 },
+      { id: 2, name: "Arch de Triomphe", country: "France", price: 1100, rent: 110 },
+      { id: 3, name: "Moai Statue", country: "Chile", price: 1200, rent: 120 },
+      { id: 4, name: "Eiffel Tower", country: "France", price: 1300, rent: 130 },
+      { id: 5, name: "Bahay Kubo", country: "Philippines", price: 1400, rent: 140 },
+      { id: 6, name: "Legoland", country: "Malaysia", price: 1500, rent: 150 },
+      { id: 7, name: "Old Greece Temple", country: "Greece", price: 1600, rent: 160 },
+      { id: 8, name: "Urban Lights (LACMA)", country: "U.S.A.", price: 1700, rent: 170 },
+      { id: 9, name: "7 Magic Mountains", country: "U.S.A.", price: 1800, rent: 180 },
+      { id: 10, name: "Sydney Opera House", country: "Australia", price: 1900, rent: 190 },
+      { id: 11, name: "Torii Gate", country: "Japan", price: 2000, rent: 200 },
+      { id: 12, name: "Heinzels Wintermarchen", country: "Germany", price: 2100, rent: 210 },
+      { id: 13, name: "Hawaii", country: "U.S.A.", price: 2200, rent: 220 },
+      { id: 14, name: "Ummayad Palace", country: "Jordan", price: 2300, rent: 230 },
+      { id: 15, name: "Christmas Village", country: "Czech Republic", price: 2400, rent: 240 },
+      { id: 16, name: "Dubai Villa", country: "U.A.E.", price: 2500, rent: 250 },
+      { id: 17, name: "Aladdin's Castle", country: "Fiction", price: 2600, rent: 260 },
+      { id: 18, name: "Sultan Palace", country: "Turkey", price: 2700, rent: 270 },
+      { id: 19, name: "Bethesda Fountain", country: "U.S.A.", price: 2800, rent: 280 },
+      { id: 20, name: "Statue of Liberty", country: "U.S.A.", price: 2900, rent: 290 },
+      { id: 21, name: "Pyramid & Sphynx", country: "Egypt", price: 3000, rent: 300 },
+      { id: 22, name: "Santorini", country: "Greece", price: 3100, rent: 310 },
+      { id: 23, name: "Great Wall", country: "China", price: 3200, rent: 320 },
+      { id: 24, name: "Cottage of Seven Dwarfs", country: "Fiction", price: 3300, rent: 330 },
+      { id: 25, name: "Cinderella's Castle", country: "Hongkong", price: 3400, rent: 340 },
+      { id: 26, name: "Merlion", country: "Singapore", price: 3500, rent: 350 },
+      { id: 27, name: "Leaning Tower of Pisa", country: "Italy", price: 3600, rent: 360 },
+      { id: 28, name: "Garden of Morning Calm", country: "Korea", price: 3700, rent: 370 },
+      { id: 29, name: "Cabin House", country: "Germany", price: 3800, rent: 380 },
+      { id: 30, name: "Candy House", country: "Germany", price: 3900, rent: 390 },
+      { id: 31, name: "Gingerbread House", country: "Germany", price: 4000, rent: 400 },
+      { id: 32, name: "Victorian House", country: "U.S.A.", price: 4100, rent: 410 },
+      { id: 33, name: "Igloo", country: "Canada", price: 4200, rent: 420 },
+      { id: 34, name: "Big Ben", country: "London", price: 4300, rent: 430 },
+      { id: 35, name: "Bethlehem", country: "Israel", price: 4400, rent: 440 },
+      { id: 36, name: "Old San Juan", country: "Puerto Rico", price: 4500, rent: 450 },
+      { id: 37, name: "Chichén Itzá", country: "Mexico", price: 4600, rent: 460 },
+      { id: 38, name: "Stonehenge", country: "England", price: 4700, rent: 470 },
+      { id: 39, name: "Country House", country: "U.S.A.", price: 4800, rent: 480 },
+      { id: 40, name: "Modern Farm House", country: "U.S.A.", price: 4900, rent: 490 },
+      { id: 41, name: "Burj Khalifa", country: "U.A.E.", price: 5000, rent: 500 },
+      { id: 42, name: "White House", country: "U.S.A.", price: 5200, rent: 520 },
+      { id: 43, name: "Le Louvre", country: "France", price: 5400, rent: 540 },
+      { id: 44, name: "Way of the Cross", country: "Jerusalem", price: 5600, rent: 560 },
+      { id: 45, name: "Golden Bridge", country: "Vietnam", price: 5800, rent: 580 },
+      { id: 46, name: "Rio de Janeiro", country: "Brazil", price: 6000, rent: 600 }
+    ];
+
+    const PLAYER_COLORS = [
+      { name: "Amber", bg: "bg-amber-500", text: "text-amber-400", border: "border-amber-500", hex: "#f59e0b" },
+      { name: "Emerald", bg: "bg-emerald-500", text: "text-emerald-400", border: "border-emerald-500", hex: "#10b981" },
+      { name: "Cyan", bg: "bg-cyan-500", text: "text-cyan-400", border: "border-cyan-500", hex: "#06b6d4" },
+      { name: "Purple", bg: "bg-purple-500", text: "text-purple-400", border: "border-purple-500", hex: "#a855f7" }
+    ];
+
+    /* ================= GAME INITIAL STATE ================= */
+    let gameState = {
+      players: [
+        { id: 0, name: "Explorer P1", isBot: false, cash: 15000, position: 0, bankrupt: false, colorIndex: 0 },
+        { id: 1, name: "Torres Bot 1", isBot: true, cash: 15000, position: 0, bankrupt: false, colorIndex: 1 },
+        { id: 2, name: "Torres Bot 2", isBot: true, cash: 15000, position: 0, bankrupt: false, colorIndex: 2 }
+      ],
+      turnIndex: 0,
+      properties: {}, // key: spaceIndex -> { ownerId: number, level: number (0=base, 1=house, 2=resort) }
+      hasRolled: false,
+      logs: [],
+      gameOver: false
+    };
+
+    let soundEnabled = true;
+    let carouselIdx = 0;
+    let carouselTimer = null;
+    let audioCtx = null;
+
+    /* ================= INITIALIZATION & LOCALSTORAGE ================= */
+    window.onload = function() {
+      startClock();
+      initAudio();
+      loadGameState();
+      renderBoard();
+      renderPlayers();
+      updateTurnUI();
+      startCarousel();
+      
+      logMessage("System: Welcome to Torres Farm 46 Attractions Monopoly!");
+      checkBotTurn();
+    };
+
+    function startClock() {
+      const updateTime = () => {
+        const now = new Date();
+        document.getElementById("clock-time").innerText = now.toLocaleTimeString();
+        document.getElementById("clock-date").innerText = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      };
+      updateTime();
+      setInterval(updateTime, 1000);
+    }
+
+    function loadGameState() {
+      const saved = localStorage.getItem("torres_monopoly_save");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.players && parsed.properties) {
+            gameState = parsed;
+            logMessage("System: Game state restored from LocalStorage.");
+          }
+        } catch (e) {
+          console.error("Failed to parse saved state", e);
+        }
+      } else {
+        // Init default properties
+        ATTRACTIONS_DATA.forEach((attr, idx) => {
+          gameState.properties[idx] = { ownerId: null, level: 0 };
+        });
+        saveGameState();
+      }
+    }
+
+    function saveGameState() {
+      localStorage.setItem("torres_monopoly_save", JSON.stringify(gameState));
+    }
+
+    function confirmResetGame() {
+      if (confirm("Are you sure you want to reset the current game state?")) {
+        localStorage.removeItem("torres_monopoly_save");
+        location.reload();
+      }
+    }
+
+    /* ================= AUDIO & SPEECH SYNTHESIS ================= */
+    function initAudio() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      } catch (e) {
+        console.log("Web Audio API not supported.");
+      }
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const btnIcon = document.getElementById("audio-icon");
+      if (soundEnabled) {
+        btnIcon.className = "fa-solid fa-volume-high text-amber-400";
+        speakText("Sound and voice activated.");
+      } else {
+        btnIcon.className = "fa-solid fa-volume-xmark text-slate-500";
+      }
+    }
+
+    function speakText(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel(); // stop previous
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playSoundEffect(type) {
+      if (!soundEnabled || !audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+
+      if (type === 'roll') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(150, now);
+        osc.frequency.exponentialRampToValueAtTime(400, now + 0.15);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.15);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      } else if (type === 'buy') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(880, now + 0.1);
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.25);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      } else if (type === 'cash') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      } else if (type === 'bankrupt') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.linearRampToValueAtTime(100, now + 0.4);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.4);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      }
+    }
+
+    /* ================= RENDER BOARD & PLAYERS ================= */
+    function renderBoard() {
+      const container = document.getElementById("board-container");
+      container.innerHTML = "";
+
+      // Render 46 Attractions
+      ATTRACTIONS_DATA.forEach((attr, idx) => {
+        const propState = gameState.properties[idx] || { ownerId: null, level: 0 };
+        const owner = propState.ownerId !== null ? gameState.players[propState.ownerId] : null;
+
+        // Player tokens on this space
+        const tokensOnSpace = gameState.players.filter(p => !p.bankrupt && p.position === idx);
+
+        let borderStyle = "border-slate-800";
+        if (owner) {
+          borderStyle = PLAYER_COLORS[owner.colorIndex].border;
+        }
+
+        const cardHtml = `
+          <div id="space-${idx}" onclick="showSpotlight(${idx})" class="relative bg-slate-950 border-2 ${borderStyle} rounded-xl p-2.5 flex flex-col justify-between hover:border-amber-400 transition cursor-pointer group shadow">
+            
+            <!-- Top Tag -->
+            <div class="flex justify-between items-center text-[10px]">
+              <span class="font-mono font-bold text-slate-500">#${attr.id}</span>
+              <span class="text-[9px] font-semibold text-slate-400 truncate max-w-[60px]">${attr.country}</span>
+            </div>
+
+            <!-- Title & Rent -->
+            <div class="my-1.5">
+              <div class="font-heading font-black text-xs text-white group-hover:text-amber-400 transition truncate">${attr.name}</div>
+              <div class="text-[10px] text-emerald-400 font-mono font-semibold">$${attr.price.toLocaleString()}</div>
+            </div>
+
+            <!-- Owner & House Indicator -->
+            <div class="flex justify-between items-center text-[10px] pt-1 border-t border-slate-900">
+              <span class="text-slate-500">
+                ${owner ? `<strong style="color:${PLAYER_COLORS[owner.colorIndex].hex}">${owner.name.split(' ')[0]}</strong>` : 'Vacant'}
+              </span>
+              ${propState.level > 0 ? `<span class="text-amber-400 font-bold"><i class="fa-solid fa-hotel"></i> +${propState.level}</span>` : ''}
+            </div>
+
+            <!-- Player Tokens Container -->
+            <div class="absolute -bottom-2 right-1 flex space-x-1 z-10">
+              ${tokensOnSpace.map(p => `
+                <div class="w-4 h-4 rounded-full ${PLAYER_COLORS[p.colorIndex].bg} text-slate-950 text-[9px] font-black flex items-center justify-center shadow ring-2 ring-slate-900" title="${p.name}">
+                  ${p.id + 1}
+                </div>
+              `).join('')}
+            </div>
+
+          </div>
+        `;
+
+        container.insertAdjacentHTML("beforeend", cardHtml);
+      });
+    }
+
+    function renderPlayers() {
+      const container = document.getElementById("players-list");
+      container.innerHTML = "";
+
+      gameState.players.forEach(p => {
+        const isTurn = gameState.turnIndex === p.id;
+        const color = PLAYER_COLORS[p.colorIndex];
+
+        // Calculate net worth
+        let propertyValue = 0;
+        Object.keys(gameState.properties).forEach(spaceIdx => {
+          if (gameState.properties[spaceIdx].ownerId === p.id) {
+            propertyValue += ATTRACTIONS_DATA[spaceIdx].price;
+          }
+        });
+
+        const playerCard = `
+          <div class="p-3 rounded-xl border ${isTurn ? 'border-amber-400 bg-slate-800/90 shadow-lg' : 'border-slate-800 bg-slate-950'} flex items-center justify-between transition">
+            <div class="flex items-center space-x-3">
+              <div class="w-8 h-8 rounded-lg ${color.bg} text-slate-950 font-black text-xs flex items-center justify-center">
+                P${p.id + 1}
+              </div>
+              <div>
+                <div class="font-bold text-xs text-white flex items-center space-x-1.5">
+                  <span>${p.name}</span>
+                  ${p.isBot ? '<span class="px-1.5 py-0.2 bg-slate-800 text-[9px] text-slate-400 rounded">AI</span>' : ''}
+                  ${p.bankrupt ? '<span class="px-1.5 py-0.2 bg-red-900 text-[9px] text-red-200 rounded">BANKRUPT</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400">Pos: <strong class="text-slate-200">#${p.position + 1} ${ATTRACTIONS_DATA[p.position].name}</strong></div>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <div class="font-mono font-black text-sm text-emerald-400">$${p.cash.toLocaleString()}</div>
+              <div class="text-[9px] text-slate-400">Assets: $${propertyValue.toLocaleString()}</div>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML("beforeend", playerCard);
+      });
+    }
+
+    /* ================= CAROUSEL LOGIC ================= */
+    function startCarousel() {
+      updateCarouselUI();
+      carouselTimer = setInterval(nextCarousel, 4000);
+    }
+
+    function nextCarousel() {
+      carouselIdx = (carouselIdx + 1) % ATTRACTIONS_DATA.length;
+      updateCarouselUI();
+    }
+
+    function prevCarousel() {
+      carouselIdx = (carouselIdx - 1 + ATTRACTIONS_DATA.length) % ATTRACTIONS_DATA.length;
+      updateCarouselUI();
+    }
+
+    function updateCarouselUI() {
+      const item = ATTRACTIONS_DATA[carouselIdx];
+      document.getElementById("carousel-counter").innerText = `${item.id} / ${ATTRACTIONS_DATA.length}`;
+      document.getElementById("carousel-num").innerText = `#${item.id}`;
+      document.getElementById("carousel-country").innerText = item.country.toUpperCase();
+      document.getElementById("carousel-name").innerText = item.name;
+      document.getElementById("carousel-desc").innerText = `Explore attraction #${item.id} (${item.name}) located in Torres Farm and Resort!`;
+      document.getElementById("carousel-price").innerText = `$${item.price.toLocaleString()}`;
+      document.getElementById("carousel-rent").innerText = `$${item.rent.toLocaleString()}`;
+    }
+
+    /* ================= GAME LOGIC & TURNS ================= */
+    function getCurrentPlayer() {
+      return gameState.players[gameState.turnIndex];
+    }
+
+    function updateTurnUI() {
+      const p = getCurrentPlayer();
+      const color = PLAYER_COLORS[p.colorIndex];
+
+      const badge = document.getElementById("active-player-badge");
+      badge.className = `w-14 h-14 rounded-2xl ${color.bg} text-slate-950 flex flex-col items-center justify-center font-black shadow-lg`;
+      document.getElementById("turn-player-id").innerText = `P${p.id + 1}`;
+      document.getElementById("turn-player-name").innerText = `${p.name}'s Turn`;
+
+      const btnRoll = document.getElementById("btn-roll");
+      const btnEnd = document.getElementById("btn-end-turn");
+
+      if (gameState.hasRolled) {
+        btnRoll.disabled = true;
+        btnRoll.classList.add("opacity-50", "cursor-not-allowed");
+        btnEnd.disabled = false;
+        document.getElementById("turn-action-hint").innerText = "Review property options or pass turn.";
+      } else {
+        btnRoll.disabled = false;
+        btnRoll.classList.remove("opacity-50", "cursor-not-allowed");
+        btnEnd.disabled = true;
+        document.getElementById("turn-action-hint").innerText = "Roll dice to move across Torres Farm!";
+      }
+    }
+
+    function handleRollDice() {
+      if (gameState.hasRolled || gameState.gameOver) return;
+
+      const d1Element = document.getElementById("dice-1");
+      const d2Element = document.getElementById("dice-2");
+
+      d1Element.classList.add("dice-shake");
+      d2Element.classList.add("dice-shake");
+
+      playSoundEffect('roll');
+
+      setTimeout(() => {
+        d1Element.classList.remove("dice-shake");
+        d2Element.classList.remove("dice-shake");
+
+        const roll1 = Math.floor(Math.random() * 6) + 1;
+        const roll2 = Math.floor(Math.random() * 6) + 1;
+        const total = roll1 + roll2;
+
+        const diceIcons = ['fa-dice-one', 'fa-dice-two', 'fa-dice-three', 'fa-dice-four', 'fa-dice-five', 'fa-dice-six'];
+        d1Element.innerHTML = `<i class="fa-solid ${diceIcons[roll1 - 1]}"></i>`;
+        d2Element.innerHTML = `<i class="fa-solid ${diceIcons[roll2 - 1]}"></i>`;
+        document.getElementById("dice-total").innerText = total;
+
+        const player = getCurrentPlayer();
+        const oldPos = player.position;
+        let newPos = (oldPos + total) % ATTRACTIONS_DATA.length;
+
+        // Check Lap completion reward ($2,000)
+        if (newPos < oldPos) {
+          player.cash += 2000;
+          playSoundEffect('cash');
+          logMessage(`💰 ${player.name} completed a full lap of Torres Farm and collected $2,000!`);
+          speakText(`${player.name} passed Start and received 2000 dollars!`);
+        }
+
+        player.position = newPos;
+        gameState.hasRolled = true;
+
+        const targetAttr = ATTRACTIONS_DATA[newPos];
+        logMessage(`🎲 ${player.name} rolled ${total} (${roll1}+${roll2}) & landed on #${targetAttr.id} ${targetAttr.name}!`);
+        speakText(`${player.name} rolled ${total} and landed on ${targetAttr.name}`);
+
+        handleLandOnSpace(player, newPos);
+        renderBoard();
+        renderPlayers();
+        updateTurnUI();
+        saveGameState();
+      }, 500);
+    }
+
+    function handleLandOnSpace(player, spaceIdx) {
+      showSpotlight(spaceIdx);
+
+      const propState = gameState.properties[spaceIdx];
+      const attr = ATTRACTIONS_DATA[spaceIdx];
+
+      if (propState.ownerId === null) {
+        // Unowned property
+        logMessage(`📍 #${attr.id} ${attr.name} is available for purchase ($${attr.price}).`);
+        if (player.isBot) {
+          // AI Buy decision: buys if can afford
+          if (player.cash >= attr.price) {
+            setTimeout(() => buyProperty(), 800);
+          }
+        }
+      } else if (propState.ownerId === player.id) {
+        // Own property -> Option to upgrade
+        logMessage(`🏠 ${player.name} landed on their own attraction #${attr.id} ${attr.name}.`);
+      } else {
+        // Pay rent
+        const owner = gameState.players[propState.ownerId];
+        let rentAmount = attr.rent * (1 + propState.level * 0.5);
+        rentAmount = Math.floor(rentAmount);
+
+        logMessage(`💸 ${player.name} landed on ${owner.name}'s property (${attr.name})! Rent: $${rentAmount}.`);
+        speakText(`${player.name} pays ${rentAmount} dollars rent to ${owner.name}`);
+
+        if (player.cash >= rentAmount) {
+          player.cash -= rentAmount;
+          owner.cash += rentAmount;
+          playSoundEffect('cash');
+        } else {
+          // Bankrupt
+          owner.cash += player.cash;
+          player.cash = 0;
+          player.bankrupt = true;
+          playSoundEffect('bankrupt');
+          logMessage(`💥 ${player.name} is BANKRUPT! All assets transferred.`);
+          speakText(`${player.name} went bankrupt!`);
+
+          // Release properties owned by bankrupt player
+          Object.keys(gameState.properties).forEach(idx => {
+            if (gameState.properties[idx].ownerId === player.id) {
+              gameState.properties[idx].ownerId = null;
+              gameState.properties[idx].level = 0;
+            }
+          });
+
+          checkWinCondition();
+        }
+      }
+    }
+
+    function buyProperty() {
+      const p = getCurrentPlayer();
+      const spaceIdx = p.position;
+      const attr = ATTRACTIONS_DATA[spaceIdx];
+      const propState = gameState.properties[spaceIdx];
+
+      if (propState.ownerId !== null) return;
+
+      if (p.cash >= attr.price) {
+        p.cash -= attr.price;
+        propState.ownerId = p.id;
+        playSoundEffect('buy');
+        logMessage(`🏛️ ${p.name} bought #${attr.id} ${attr.name} for $${attr.price.toLocaleString()}!`);
+        speakText(`${p.name} purchased ${attr.name}`);
+
+        renderBoard();
+        renderPlayers();
+        showSpotlight(spaceIdx);
+        saveGameState();
+      } else {
+        logMessage(`❌ ${p.name} cannot afford #${attr.id} ${attr.name}!`);
+      }
+    }
+
+    function upgradeProperty() {
+      const p = getCurrentPlayer();
+      const spaceIdx = p.position;
+      const attr = ATTRACTIONS_DATA[spaceIdx];
+      const propState = gameState.properties[spaceIdx];
+
+      if (propState.ownerId !== p.id) return;
+
+      const upgradeCost = Math.floor(attr.price * 0.5);
+      if (p.cash >= upgradeCost) {
+        p.cash -= upgradeCost;
+        propState.level += 1;
+        playSoundEffect('buy');
+        logMessage(`🏨 ${p.name} upgraded #${attr.id} ${attr.name} to Level ${propState.level}!`);
+        speakText(`${p.name} upgraded ${attr.name}`);
+
+        renderBoard();
+        renderPlayers();
+        showSpotlight(spaceIdx);
+        saveGameState();
+      } else {
+        logMessage(`❌ Insufficient funds to upgrade #${attr.id} ${attr.name}!`);
+      }
+    }
+
+    function endTurn() {
+      if (!gameState.hasRolled) return;
+
+      // Advance turn to next non-bankrupt player
+      let nextTurn = (gameState.turnIndex + 1) % gameState.players.length;
+      let count = 0;
+      while (gameState.players[nextTurn].bankrupt && count < gameState.players.length) {
+        nextTurn = (nextTurn + 1) % gameState.players.length;
+        count++;
+      }
+
+      gameState.turnIndex = nextTurn;
+      gameState.hasRolled = false;
+
+      renderPlayers();
+      updateTurnUI();
+      saveGameState();
+
+      checkBotTurn();
+    }
+
+    function checkBotTurn() {
+      const current = getCurrentPlayer();
+      if (current.isBot && !current.bankrupt && !gameState.gameOver) {
+        setTimeout(() => {
+          handleRollDice();
+          setTimeout(() => {
+            endTurn();
+          }, 1500);
+        }, 1000);
+      }
+    }
+
+    function checkWinCondition() {
+      const activePlayers = gameState.players.filter(p => !p.bankrupt);
+      if (activePlayers.length === 1) {
+        const winner = activePlayers[0];
+        gameState.gameOver = true;
+        logMessage(`🏆 GAME OVER! ${winner.name} IS THE ULTIMATE TORRES FARM TYCOON! 🎉`);
+        speakText(`Game over! ${winner.name} wins the Torres Farm Monopoly game!`);
+      }
+    }
+
+    /* ================= SPOTLIGHT / MODAL CARD ================= */
+    function showSpotlight(spaceIdx) {
+      const modal = document.getElementById("property-modal-card");
+      modal.classList.remove("hidden");
+
+      const attr = ATTRACTIONS_DATA[spaceIdx];
+      const propState = gameState.properties[spaceIdx];
+      const owner = propState.ownerId !== null ? gameState.players[propState.ownerId] : null;
+
+      document.getElementById("spotlight-num").innerText = `#${attr.id}`;
+      document.getElementById("spotlight-country").innerText = attr.country.toUpperCase();
+      document.getElementById("spotlight-title").innerText = attr.name;
+      
+      let ownerText = "Status: Vacant Property";
+      if (owner) {
+        ownerText = `Owner: ${owner.name} (Level ${propState.level})`;
+      }
+      document.getElementById("spotlight-owner").innerText = ownerText;
+
+      let calculatedRent = Math.floor(attr.rent * (1 + propState.level * 0.5));
+      document.getElementById("spotlight-price").innerText = `$${attr.price.toLocaleString()}`;
+      document.getElementById("spotlight-rent").innerText = `$${calculatedRent.toLocaleString()}`;
+
+      // Button controls
+      const activePlayer = getCurrentPlayer();
+      const btnBuy = document.getElementById("btn-buy-property");
+      const btnUpgrade = document.getElementById("btn-upgrade-property");
+
+      if (activePlayer.position === spaceIdx && !gameState.hasRolled) {
+        // Can't interact before rolling
+        btnBuy.disabled = true;
+        btnUpgrade.classList.add("hidden");
+      } else if (activePlayer.position === spaceIdx && gameState.hasRolled) {
+        if (propState.ownerId === null) {
+          btnBuy.disabled = activePlayer.cash < attr.price;
+          btnBuy.classList.remove("hidden");
+          btnUpgrade.classList.add("hidden");
+        } else if (propState.ownerId === activePlayer.id) {
+          btnBuy.classList.add("hidden");
+          btnUpgrade.classList.remove("hidden");
+        } else {
+          btnBuy.classList.add("hidden");
+          btnUpgrade.classList.add("hidden");
+        }
+      } else {
+        btnBuy.classList.add("hidden");
+        btnUpgrade.classList.add("hidden");
+      }
+    }
+
+    /* ================= SETUP MODAL & LOGS ================= */
+    function togglePlayerSetupModal() {
+      const modal = document.getElementById("modal-setup");
+      modal.classList.toggle("hidden");
+    }
+
+    function applyPlayerSetup() {
+      const p1Name = document.getElementById("setup-p1-name").value || "Explorer P1";
+      
+      const p2Type = document.getElementById("setup-p2-type").value;
+      const p2Name = document.getElementById("setup-p2-name").value || "Player 2";
+
+      const p3Type = document.getElementById("setup-p3-type").value;
+      const p3Name = document.getElementById("setup-p3-name").value || "Player 3";
+
+      const p4Type = document.getElementById("setup-p4-type").value;
+      const p4Name = document.getElementById("setup-p4-name").value || "Player 4";
+
+      const newPlayers = [
+        { id: 0, name: p1Name, isBot: false, cash: 15000, position: 0, bankrupt: false, colorIndex: 0 }
+      ];
+
+      if (p2Type !== 'none') {
+        newPlayers.push({ id: 1, name: p2Name, isBot: p2Type === 'bot', cash: 15000, position: 0, bankrupt: false, colorIndex: 1 });
+      }
+      if (p3Type !== 'none') {
+        newPlayers.push({ id: 2, name: p3Name, isBot: p3Type === 'bot', cash: 15000, position: 0, bankrupt: false, colorIndex: 2 });
+      }
+      if (p4Type !== 'none') {
+        newPlayers.push({ id: 3, name: p4Name, isBot: p4Type === 'bot', cash: 15000, position: 0, bankrupt: false, colorIndex: 3 });
+      }
+
+      gameState.players = newPlayers;
+      gameState.turnIndex = 0;
+      gameState.hasRolled = false;
+      gameState.gameOver = false;
+      
+      // Reset properties
+      ATTRACTIONS_DATA.forEach((attr, idx) => {
+        gameState.properties[idx] = { ownerId: null, level: 0 };
+      });
+
+      saveGameState();
+      togglePlayerSetupModal();
+      renderBoard();
+      renderPlayers();
+      updateTurnUI();
+      logMessage("System: Game restarted with new player setup!");
+    }
+
+    function logMessage(msg) {
+      const container = document.getElementById("game-logs");
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const logItem = `<div class="text-slate-300 py-0.5"><span class="text-slate-500 text-[10px] me-1.5">[${time}]</span>${msg}</div>`;
+      container.insertAdjacentHTML("beforeend", logItem);
+      container.scrollTop = container.scrollHeight;
+
+      gameState.logs.push(`[${time}] ${msg}`);
+      if (gameState.logs.length > 50) gameState.logs.shift();
+    }
+
+    function clearGameLogs() {
+      document.getElementById("game-logs").innerHTML = "";
+      gameState.logs = [];
+      saveGameState();
+    }
+  </script>
+</body>
+</html>
